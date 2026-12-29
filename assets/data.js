@@ -29,13 +29,12 @@ const EXTRA = [
   ["Education", "Postgraduate Diploma in Artificial Intelligence, IIIT Bangalore, 2020–2021."],
   ["Education", "B.Tech in Computer Science and Engineering, SRM University Sonepat, 2015–2019."],
   ["Project: ledgerd", "Crash-safe double-entry ledger in Go with a write-ahead journal, group commit and idempotent transfers."],
+  ["Project: Notification service", "TypeScript service with idempotent requests, retries, provider failover, a circuit breaker and crash recovery on SQLite."],
   ["Project: groundwork-mcp", "MCP server in Python for cited hybrid retrieval (RAG) over local documents, with a measured evaluation."],
 ];
 const OLD = [
-  ["Devlogger", "/devlogger/", "Angular app for keeping a list of logs. Runs live here."],
-  ["ClientPanel", "https://github.com/bhaveet007/ClientPanel", "Angular client manager on Firebase and Firestore."],
-  ["chat-app", "https://github.com/bhaveet007/chat-app", "Node.js chat backend."],
-  ["textHighlight", "https://github.com/bhaveet007/textHighlight", "Angular text highlighter."],
-  ["Chrome extensions", "https://github.com/bhaveet007/MY-CHROME-EXTENSIONS", "Experiments with message passing and Twitter."],
-  ["Quiz", "https://github.com/bhaveet007/Quiz", "Browser quiz game in JavaScript."],
+  ["Notification service", "https://github.com/bhaveet007/Notification-Microservice", "TypeScript service that sends email and SMS with retries, failover and crash recovery."],
+  ["Highlight Keeper", "https://github.com/bhaveet007/textHighlight", "Chrome extension that finds your highlights again after a page changes."],
+  ["Exact calculator", "https://github.com/bhaveet007/wayfwd", "Fraction arithmetic and a hand-written parser, so 0.1 + 0.2 is 0.3."],
+  ["Devlogger", "/devlogger/", "Angular app from 2019 for keeping a list of logs. Runs live here."],
 ];
