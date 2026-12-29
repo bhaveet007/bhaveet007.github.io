@@ -2,8 +2,7 @@
 
 My portfolio: https://bhaveet007.github.io
 
-Plain HTML, CSS and JavaScript with no build step.
+Ten working projects, 46 topic areas and five labs that run in the browser. This branch holds the built site.
 
-- `assets/data.js` holds the work history and projects. Edit this to update the site.
-- `assets/app.js` has the pipeline simulation, the résumé search (BM25) and the ledger demo.
+- The source is on the [`source` branch](https://github.com/bhaveet007/bhaveet007.github.io/tree/source).
 - `devlogger/` is an Angular app from 2019, kept running.
