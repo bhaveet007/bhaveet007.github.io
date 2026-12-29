@@ -1,0 +1,28 @@
+/** Hand-written relevance labels: 3 answers the query, 2 helps, 1 is related. Written before any result was seen. */
+export type Judged = { query: string; kind: "exact words" | "loose words" | "misspelt" | "phrase"; labels: Record<string, number> };
+export const JUDGED: Judged[] = [
+  { query: "database connection pool", kind: "exact words", labels: { "db-pool": 3, "db-pool-size": 3, "api-timeout": 1, "db-replica": 1 } },
+  { query: "expired certificate", kind: "exact words", labels: { "net-cert": 3, "sec-token": 1 } },
+  { query: "consumer lag", kind: "exact words", labels: { "queue-lag": 3, "queue-poison": 1, "db-replica": 1 } },
+  { query: "roll back a release", kind: "exact words", labels: { "deploy-rollback": 3, "deploy-canary": 2, "api-version": 1 } },
+  { query: "idempotency key", kind: "exact words", labels: { "pay-double": 3, "api-idem": 3, "queue-dupe": 1 } },
+  { query: "pods restarting", kind: "exact words", labels: { "k8s-oom": 3, "k8s-probe": 3, "mem-leak": 2, "k8s-drain": 1 } },
+  { query: "retry with backoff", kind: "exact words", labels: { "api-retry": 3, "api-limit": 1, "api-breaker": 1 } },
+  { query: "rate limit per client", kind: "exact words", labels: { "api-limit": 3, "sec-login": 2 } },
+  { query: "people billed two times", kind: "loose words", labels: { "pay-double": 3, "pay-refund": 1, "api-idem": 2, "pay-unknown": 1 } },
+  { query: "site slow because everyone rebuilds the same value", kind: "loose words", labels: { "cache-stampede": 3, "cache-cold": 2, "cache-hot": 1 } },
+  { query: "user can read data that belongs to someone else", kind: "loose words", labels: { "sec-access": 3, "cache-tenant": 3, "sec-inject": 2, "sec-pii": 1 } },
+  { query: "same message handled again", kind: "loose words", labels: { "queue-dupe": 3, "queue-replay": 2, "queue-poison": 2, "api-idem": 1, "job-cron": 1 } },
+  { query: "money does not add up", kind: "loose words", labels: { "pay-round": 3, "pay-recon": 3, "pay-currency": 2 } },
+  { query: "vendor is down and nobody can pay", kind: "loose words", labels: { "pay-failover": 3, "pay-unknown": 2, "api-breaker": 1, "api-timeout": 1 } },
+  { query: "two leaders at once", kind: "loose words", labels: { "db-split": 3, "db-failover": 2, "job-cron": 2 } },
+  { query: "too many notifications at night", kind: "loose words", labels: { "obs-alert": 3 } },
+  { query: "server ran out of memory", kind: "loose words", labels: { "k8s-oom": 3, "mem-leak": 3, "cache-evict": 2 } },
+  { query: "databse conection exausted", kind: "misspelt", labels: { "db-pool": 3, "db-pool-size": 2 } },
+  { query: "certficate expird", kind: "misspelt", labels: { "net-cert": 3, "sec-token": 1 } },
+  { query: "duplcate paymnt", kind: "misspelt", labels: { "pay-double": 3, "queue-dupe": 1, "api-idem": 2, "pay-refund": 2 } },
+  { query: "reconcilation settlment", kind: "misspelt", labels: { "pay-recon": 3, "db-deadlock": 1 } },
+  { query: "cache stampeed", kind: "misspelt", labels: { "cache-stampede": 3, "cache-cold": 1, "cache-hot": 1 } },
+  { query: "\"dead letter queue\"", kind: "phrase", labels: { "queue-replay": 3, "queue-poison": 3 } },
+  { query: "\"error rate\" release", kind: "phrase", labels: { "deploy-canary": 3, "pay-failover": 2 } },
+];

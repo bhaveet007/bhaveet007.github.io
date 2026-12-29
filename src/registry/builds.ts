@@ -1,0 +1,12 @@
+import type { BuildMeta } from "@/builds/types";
+import aiGateway from "@/builds/ai-gateway/meta";
+import clusterScheduler from "@/builds/cluster-scheduler/meta";
+import ledger from "@/builds/ledger/meta";
+import lsmStore from "@/builds/lsm-store/meta";
+import offlineEditor from "@/builds/offline-editor/meta";
+import overloadControl from "@/builds/overload-control/meta";
+import paymentSwitch from "@/builds/payment-switch/meta";
+import raftKv from "@/builds/raft-kv/meta";
+import searchEngine from "@/builds/search-engine/meta";
+import streamProcessor from "@/builds/stream-processor/meta";
+export const builds: BuildMeta[] = [aiGateway, clusterScheduler, ledger, lsmStore, offlineEditor, overloadControl, paymentSwitch, raftKv, searchEngine, streamProcessor];

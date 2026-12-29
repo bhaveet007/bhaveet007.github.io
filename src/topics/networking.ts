@@ -1,0 +1,50 @@
+import type { Area } from "./types";
+export default {
+  slug: "networking", title: "Networking", rail: "traffic",
+  intro: "Every remote call crosses a network that can lose, delay and reorder data. Knowing which layer hides which problem explains most slow requests.",
+  demo: "own",
+  groups: [
+    { name: "Layers and addressing", topics: [
+      ["OSI and TCP/IP models", "Layers let each part change alone, such as swapping Wi-Fi for fibre. Real protocols blur the lines, and TLS sits between two layers."],
+      ["Ethernet, IP, TCP, UDP", "Ethernet moves frames within a link, IP routes between networks, TCP adds an ordered reliable stream, and UDP adds little beyond ports."],
+      ["DHCP and ARP basics", "DHCP leases an address to a new device, and ARP finds the hardware address for a local IP. Neither authenticates replies by default."],
+      ["MTU and fragmentation", "A packet larger than a link allows is split or dropped. If a firewall blocks the too-big message, small requests work and large ones hang."],
+      ["NAT and load balancers", "NAT maps many private addresses to one public one and keeps state per connection. Idle entries expire, silently breaking long quiet connections."],
+      ["DNS resolution and caching", "Answers are cached for their TTL at several levels, so lower it well before a move. Missing names are cached as well."],
+    ] },
+    { name: "TCP in detail", topics: [
+      ["TCP handshake and teardown", "The handshake costs one round trip before data flows. Each direction closes separately, so one side may still send after the other has finished."],
+      ["Sequence numbers, retransmission, congestion control", "Bytes are numbered so gaps can be detected and resent. Three duplicate acknowledgements trigger a fast resend, well before the timer expires."],
+      ["Flow control versus congestion control", "Flow control protects a slow receiver through its advertised window. Congestion control protects the network, which can only be judged by loss or delay."],
+      ["BBR and CUBIC congestion control", "CUBIC grows until packets are lost, so it can fill deep buffers. BBR estimates bandwidth and delay instead, though it can crowd out other flows."],
+      ["Nagle's algorithm and delayed ACK", "Nagle holds small writes until earlier data is acknowledged, while the receiver delays that acknowledgement. Together they add pauses, so set TCP_NODELAY."],
+      ["TIME_WAIT and ephemeral port exhaustion", "The side that closes first holds the port for about a minute on Linux. Opening a connection per request can run out of ports."],
+      ["Head-of-line blocking", "TCP delivers bytes in order, so one lost packet holds back everything behind it, even data that belongs to other requests."],
+      ["Latency, bandwidth, throughput, packet loss", "More bandwidth does not shorten distance. For one TCP connection, throughput falls as round-trip time grows and as loss increases."],
+    ] },
+    { name: "HTTP and the web", topics: [
+      ["HTTP/1.1, HTTP/2, HTTP/3, QUIC", "HTTP/2 shares one TCP connection between streams. HTTP/3 runs on QUIC over UDP, so a lost packet delays only its own stream."],
+      ["HTTP methods and semantics", "GET must be safe, and PUT and DELETE can be repeated with the same effect. Intermediaries may retry on that basis, so honour it."],
+      ["Status codes and headers", "Codes tell clients and proxies what to do: 429 and 503 can carry Retry-After, while a 200 with an error body misleads every tool."],
+      ["Cookies, sessions, CORS, CSP", "CORS relaxes the browser's rule on reading other origins and does not protect the server. CSP limits what an injected script could do."],
+      ["WebSockets, SSE, long polling", "Server-sent events are simple, one-way and reconnect by themselves. WebSockets go both ways but hold state that complicates deployments and balancing."],
+      ["Proxies and reverse proxies", "A forward proxy acts for clients and a reverse proxy for servers. Trust X-Forwarded-For only when your own proxy has set it."],
+      ["CDN and edge caching", "Caching near users saves round trips. The risk is the cache key: leave out something that varies, and one user sees another's page."],
+    ] },
+    { name: "Calls between services", topics: [
+      ["gRPC and Protocol Buffers", "Fields are identified by number, so never reuse one. gRPC keeps connections open, so a plain TCP balancer pins all calls to one server."],
+      ["REST versus RPC", "REST models resources and gets caching and tools for free. RPC models actions, fits internal calls well, and couples both sides more tightly."],
+      ["GraphQL trade-offs", "Clients ask for exactly the fields they need. In return the server must limit query cost, batch database loads and give up simple URL caching."],
+      ["Network timeouts and retry amplification", "Three layers that each try three times can turn one request into 27. Retry at one layer, within a budget and a deadline."],
+      ["Connection draining", "Stop sending new requests to a server, then let running ones finish. The wait must outlast the slowest request and the balancer's update delay."],
+    ] },
+    { name: "Security and routing", topics: [
+      ["TLS handshake and certificates", "TLS 1.3 needs one round trip, or none on resumption, where early data can be replayed. Expired certificates remain a common cause of outages."],
+      ["Certificate pinning and mTLS", "Mutual TLS lets both sides prove identity. Pinning accepts only known keys, so a forgotten rotation can lock every installed app out."],
+      ["L4 versus L7 load balancing", "Layer 4 forwards connections cheaply without reading them. Layer 7 understands requests, so it can route by path and retry, at more cost."],
+      ["Anycast and global routing concepts", "Many sites announce one address and routing picks a near one. A route change midway can move a TCP connection to a server that does not know it."],
+      ["BGP basics", "Networks tell each other which addresses they can reach, mostly on trust. A wrong announcement can pull traffic away from its real owner."],
+      ["Private networking and VPC peering", "Peering joins two private networks directly but is not transitive, and address ranges must not overlap. Many networks call for a central hub."],
+    ] },
+  ],
+} satisfies Area;

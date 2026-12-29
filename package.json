@@ -1,0 +1,35 @@
+{
+  "name": "bhaveet-portfolio",
+  "version": "1.0.0",
+  "description": "Interactive engineering portfolio",
+  "scripts": {
+    "registry": "node scripts/registry.mjs",
+    "dev": "npm run registry && next dev",
+    "build": "npm run registry && next build",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.ts\" \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "Bhaveet Kumar",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "shiki": "^4.8.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

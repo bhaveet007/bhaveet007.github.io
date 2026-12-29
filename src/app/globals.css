@@ -1,0 +1,95 @@
+@import "tailwindcss";
+/* Dark mode: chosen with the toggle, or inherited from the system when nothing was chosen. */
+@custom-variant night {
+  &[data-theme="dark"] { @slot; }
+  @media (prefers-color-scheme: dark) { &:not([data-theme]) { @slot; } }
+}
+/* Every text colour here is at least 4.5:1 on bg and panel in its mode. The five rails also stay apart under
+   simulated protanopia, deuteranopia and tritanopia, mostly by lightness, and are always shown with a name. */
+@theme static {
+  --color-bg: #edf2f4; --color-panel: #ffffff; --color-raised: #e1e9ed; --color-line: #c2ced6;
+  --color-ink: #0e1c28; --color-soft: #445463; --color-accent: #0b45b5; --color-accent2: #b8125f;
+  --color-money: #00785a; --color-data: #0a3f9e; --color-dist: #850c49; --color-traffic: #b84a00; --color-ai: #8a48c8;
+  --color-good: #00734a; --color-warn: #8a5a00; --color-bad: #c01f2e;
+  --font-sans: var(--font-sign), system-ui, sans-serif; --font-mono: var(--font-sign-mono), ui-monospace, monospace;
+}
+:root {
+  color-scheme: light;
+  @variant night {
+    color-scheme: dark;
+    --color-bg: #101a23; --color-panel: #182530; --color-raised: #223240; --color-line: #364957;
+    --color-ink: #f0f5f8; --color-soft: #aebdc9; --color-accent: #7dacff; --color-accent2: #ff7fae;
+    --color-money: #5ff0c0; --color-data: #5a98ff; --color-dist: #fb6496; --color-traffic: #f7a840; --color-ai: #d2c4ff;
+    --color-good: #4fdb9f; --color-warn: #ffc24d; --color-bad: #ff8580;
+  }
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; line-height: 1.12; }
+  p, li, dd { text-wrap: pretty; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-accent2); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 28%, transparent); }
+}
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  .panel { @apply rounded-lg border border-line bg-panel; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-panel px-4 text-sm font-semibold transition-colors hover:border-accent hover:bg-raised disabled:opacity-45 disabled:hover:border-line disabled:hover:bg-panel; }
+  .btn-main { @apply border-accent bg-accent text-bg hover:border-ink hover:bg-ink; }
+  .btn[aria-pressed="true"] { @apply border-accent bg-accent text-bg; }
+  .well { @apply rounded-md border border-line bg-bg p-3; }
+  .label { @apply text-sm text-soft; }
+}
+/* Both palettes ship with the code, so switching mode needs no script. */
+.shiki, .shiki span { color: var(--shiki-light); background: transparent !important; }
+:root { @variant night { & .shiki, & .shiki span { color: var(--shiki-dark); } } }
+.shiki { font-family: var(--font-mono); font-size: 13px; line-height: 1.7; tab-size: 2; overflow-x: auto; }
+.react-flow { --xy-background-color: transparent; }
+.react-flow__pane, .react-flow__node { touch-action: pan-x pan-y !important; }
+.react-flow__attribution { background: transparent !important; } .react-flow__attribution a { color: var(--color-soft) !important; }
+.react-flow__node:focus-visible { outline: 3px solid var(--color-accent2); outline-offset: 3px; border-radius: 10px; }
+/* Sections rise into place as they scroll in. Browsers without scroll timelines, and reduced motion, show them at once. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes rise { from { opacity: 0.15; transform: translateY(28px); } }
+    .draw { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+/* Transit map pieces. --rail is set by whatever they belong to. */
+.marker { position: relative; display: flex; align-items: center; gap: 0.75rem; font-weight: 700; }
+.marker::before { content: ""; position: absolute; right: calc(100% - 1.25rem); width: 100vw; height: 9px; background: var(--rail); }
+.marker::after { content: ""; order: -1; position: relative; z-index: 1; flex: none; width: 1.75rem; height: 1.75rem; border: 5px solid var(--color-ink); border-radius: 99px; background: var(--color-panel); }
+.stop-ring { flex: none; width: 1.25rem; height: 1.25rem; border: 4px solid var(--color-ink); border-radius: 99px; background: var(--color-panel); }
+.rail-list { position: relative; margin-top: -0.25rem; padding-top: 0.5rem; }
+.rail-list::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 1.4rem; width: 8px; background: var(--rail); }
+.rail-list li { position: relative; }
+.rail-list summary { display: flex; min-height: 2.75rem; align-items: center; gap: 0.9rem; padding-left: 6px; list-style: none; }
+.rail-list summary::-webkit-details-marker { display: none; }
+.rail-list details[open] .stop-ring { background: var(--rail); }
+.map-stop { cursor: pointer; outline: none; }
+.map-stop text { paint-order: stroke; stroke: var(--color-bg); stroke-width: 5px; stroke-linejoin: round; }
+.map-stop:hover text, .map-stop:focus-visible text { text-decoration: underline; text-underline-offset: 4px; }
+.map-stop:focus-visible .ring { stroke: var(--color-accent2); stroke-width: 7px; }
+/* A numbered list drawn as stops on a line. */
+.stops { position: relative; display: grid; gap: 1rem; }
+.stops li { position: relative; padding-left: 2.25rem; }
+.stops li::before { content: ""; position: absolute; left: 7px; top: 0.8rem; bottom: -1.8rem; width: 6px; background: var(--rail); }
+.stops li:last-child::before { display: none; }
+.stops li::after { content: ""; position: absolute; left: 0; top: 0.2rem; width: 1.25rem; height: 1.25rem; border: 4px solid var(--color-ink); border-radius: 99px; background: var(--color-panel); }
+.request-line li { position: relative; }
+.request-line li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 100%; background: var(--color-accent); }
+@media (min-width: 40rem) { .request-line li:not(:last-child)::before { left: 0; top: 10px; width: 100%; height: 8px; } }
+/* Stations down one side of a list, joined by their line. */
+.stations { position: relative; }
+.stations li { position: relative; padding-left: 1.75rem; }
+.stations li::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 8px; background: var(--rail); }
+.stations li:first-child::before { top: 1.2rem; }
+.stations li:last-child::before { bottom: calc(100% - 1.4rem); }
+.stations li::after { content: ""; position: absolute; left: 0; top: 0.9rem; width: 1.25rem; height: 1.25rem; border: 4px solid var(--color-ink); border-radius: 99px; background: var(--color-panel); }
+nav .stations li::after { top: 0.55rem; }
+.topic { scroll-margin-top: 6rem; }
+.topic:target { background: color-mix(in srgb, var(--color-accent) 12%, transparent); box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--color-accent) 12%, transparent); }
