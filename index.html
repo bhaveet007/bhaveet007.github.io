@@ -1,14 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Devlogger</title>
-  <base href="/">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="stylesheet" href="styles.4c0745ddb42ce2530a83.css"></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhaveet Kumar, Principal Software Engineer</title>
+<meta name="description" content="Bhaveet Kumar is a Principal Software Engineer in Delhi NCR who builds Go, Kafka and Redis backends for trading, investment and banking products.">
+<meta property="og:title" content="Bhaveet Kumar, Principal Software Engineer">
+<meta property="og:description" content="Go, Kafka and Redis backends for trading, investment and banking products. Break a live pipeline, crash a ledger, search my résumé.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bhaveet007.github.io/">
+<link rel="canonical" href="https://bhaveet007.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bhaveet Kumar","jobTitle":"Principal Software Engineer","url":"https://bhaveet007.github.io/","sameAs":["https://github.com/bhaveet007","https://www.linkedin.com/in/bhaveet-yadav-7777a0147"],"knowsAbout":["Go","Apache Kafka","Redis","Distributed systems","Node.js","Python","AWS"]}</script>
+</head>
 <body>
-  <app-root></app-root>
-<script type="text/javascript" src="runtime.26209474bfa8dc87a77c.js"></script><script type="text/javascript" src="es2015-polyfills.c5dd28b362270c767b34.js" nomodule></script><script type="text/javascript" src="polyfills.8bbb231b43165d65d357.js"></script><script type="text/javascript" src="scripts.2d9f4728155bd7d5faa0.js"></script><script type="text/javascript" src="main.bcd22ee014d1c54e49e2.js"></script></body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top band">
+  <a class="brand" href="#main">Bhaveet Kumar</a>
+  <nav aria-label="Sections"><a href="#ask">Ask</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <button id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+</header>
+
+<main id="main">
+<section class="hero band">
+  <div class="intro">
+    <h1>I build the backends behind trading, investing and banking.</h1>
+    <div>
+      <p>I'm Bhaveet Kumar, Principal Software Engineer at Freecharge (Axis Bank) in Delhi NCR. I work mostly in Go, Kafka and Redis.</p>
+      <p class="acts"><a class="btn" href="assets/Bhaveet_Kumar_Resume.pdf" download>Download résumé</a><a class="btn ghost" href="mailto:bhaveetkumar0@gmail.com">Email me</a></p>
+    </div>
+  </div>
+  <div class="sim" id="sim">
+    <canvas id="pipe" role="img" aria-label="Animated event pipeline: producers send events into four Kafka partitions, which Go consumers read and write to a store."></canvas>
+    <div class="cons" id="cons"></div>
+    <div class="panel">
+      <label for="rate">Traffic <output id="rateOut">50,000</output> events/s</label>
+      <input id="rate" type="range" min="2000" max="100000" step="1000" value="50000">
+      <dl><div><dt>Processed</dt><dd id="done">0</dd></div><div><dt>Waiting</dt><dd id="lag">0</dd></div></dl>
+      <p id="status" role="status">All four consumers are keeping up.</p>
+    </div>
+  </div>
+  <p class="note">Click a consumer to kill it. This is a simplified simulation in your browser, where each consumer handles 25,000 events a second.</p>
+</section>
+
+<section class="figures band" aria-label="Key figures">
+  <p><b>50K+</b> transactions a second, the load a trading platform I led was built for</p>
+  <p><b>10–20ms</b> latency on that platform's critical paths</p>
+  <p><b>99.9%+</b> uptime, with about 30% fewer production incidents</p>
+  <p><b>4–8</b> engineers mentored since 2022</p>
+</section>
+
+<section class="ask band" id="ask">
+  <div><h2>Ask my résumé</h2>
+  <p>Type a skill or a question. You get the exact lines that answer it, with their source. If nothing matches, it says so.</p></div>
+  <div>
+    <form id="askForm" role="search"><label for="q" class="sr">Ask about my work</label><input id="q" type="search" autocomplete="off" placeholder="Has he worked with Kafka?"><button class="btn">Ask</button></form>
+    <div class="chips" id="chips"></div>
+    <ol id="answers" aria-live="polite"></ol>
+  </div>
+</section>
+
+<section class="work band" id="work">
+  <h2>Where I've worked</h2>
+  <div id="jobs"></div>
+  <p class="edu"><b>Education.</b> Postgraduate Diploma in Artificial Intelligence, IIIT Bangalore, 2020–2021. B.Tech in Computer Science and Engineering, SRM University Sonepat, 2015–2019.</p>
+</section>
+
+<section class="ledger band" id="projects">
+  <div class="lead"><h2>ledgerd: money that survives a crash</h2>
+    <p>A double-entry ledger service in Go. Every transfer is written to a journal before it is acknowledged, so a crash loses nothing and a retry never pays twice.</p>
+    <ul><li>4,928 transfers acknowledged before a forced kill, and all 4,928 recovered</li><li>51,551 transfers a second with 64 callers, measured on a laptop</li><li>Group commit, idempotency keys and an ordered event relay</li></ul>
+    <p class="acts"><a class="btn" href="https://github.com/bhaveet007/ledgerd">Read the code</a></p></div>
+  <div class="book" id="book">
+    <div class="bal"><p>Asha <b id="balA">₹5,000</b></p><p>Ravi <b id="balB">₹2,000</b></p></div>
+    <div class="ctl"><label for="amt">Send Asha to Ravi, ₹</label><input id="amt" type="number" min="1" max="5000" value="750" inputmode="numeric">
+    <button class="btn" id="send" type="button">Send</button><button class="btn ghost" id="retry" type="button">Retry same request</button><button class="btn red" id="crash" type="button">Crash the server</button></div>
+    <div class="scroll"><table><thead><tr><th>Key</th><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="say" role="status">Try sending, then retrying, then crashing it.</p>
+    <p class="note">A small model of the idea, running in this page.</p>
+  </div>
+</section>
+
+<section class="more band">
+  <article class="big"><h2>groundwork-mcp: answers with evidence</h2>
+    <p>An MCP server in Python that lets AI assistants search local documents and cite what they found. It fuses keyword search with local embeddings and ships with a labelled evaluation set, so quality is measured. On 32 test questions, hybrid search put the right passage in the top five 78% of the time.</p>
+    <p class="acts"><a class="btn" href="https://github.com/bhaveet007/groundwork-mcp">Read the code</a></p></article>
+  <div><h3>Earlier projects, 2018–2021</h3><ul class="old" id="old"></ul></div>
+</section>
+
+<section class="contact band" id="contact">
+  <h2>Building something that can't go down?</h2>
+  <p>Tell me about the system, the role or the idea. I read every message.</p>
+  <p class="acts"><a class="btn" href="mailto:bhaveetkumar0@gmail.com">bhaveetkumar0@gmail.com</a><button class="btn ghost" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/bhaveet-yadav-7777a0147">LinkedIn</a><a class="btn ghost" href="https://github.com/bhaveet007">GitHub</a></p>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
 </html>
