@@ -19,7 +19,7 @@ export function Projects() {
             <p className="max-w-[46rem] text-xl">{p.outcome}</p><Flow p={p} />{p.kind === "Work" && <p className="!mt-2 text-sm text-soft">Conceptual flow, not a production diagram.</p>}
             <div className="grid gap-x-10 gap-y-6 md:grid-cols-2"><Block h="Problem">{p.problem}</Block><Block h="Challenge">{p.challenge}</Block><Block h="My part">{p.contribution}</Block><Block h="Key decisions"><ul className="list-disc pl-5">{p.decisions.map((d) => <li key={d}>{d}</li>)}</ul></Block>
               {p.tradeoffs && <Block h="Trade-offs"><ul className="list-disc pl-5">{p.tradeoffs.map((d) => <li key={d}>{d}</li>)}</ul></Block>}{p.lesson && <Block h="What I learned">{p.lesson}</Block>}</div>
-            <p className="font-mono text-[13px] text-soft">{p.tech.join(", ")}</p>{p.link && <a className="btn" href={p.link}>View the code on GitHub</a>}</div></motion.div>}</AnimatePresence></li>); })}</ul></div>
+            <p className="font-mono text-[13px] text-soft">{p.tech.join(", ")}</p>{(p.demo || p.link) && <p className="flex flex-wrap gap-3">{p.demo && <a className="btn btn-main" href={p.demo}>Open the live demo</a>}{p.link && <a className="btn" href={p.link}>View the code on GitHub</a>}</p>}</div></motion.div>}</AnimatePresence></li>); })}</ul></div>
   );
 }
 export function Approach() {
