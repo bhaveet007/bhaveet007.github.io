@@ -5,7 +5,7 @@
   "scripts": {
     "registry": "node scripts/registry.mjs",
     "dev": "npm run registry && next dev",
-    "build": "npm run registry && next build",
+    "build": "npm run registry && next build && node scripts/flatten.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test \"tests/*.test.ts\" \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
